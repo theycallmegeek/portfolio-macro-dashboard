@@ -11,10 +11,10 @@ body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text)
 h1 { font-size:1.8rem; margin:0 0 0.25rem; }
 .subtitle { color:var(--muted); margin:0 0 1.5rem; }
 .hero { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:2rem; text-align:center; }
-.big-score { font-size:3.2rem; font-weight:700; margin:0.5rem 0 0; }
-.score-label { font-size:1.2rem; color:var(--fair); font-weight:600; margin:0.3rem 0; }
+.big-score { font-size:3.2rem; font-weight:700; margin:0.5rem 0 0; color:var(--high); }
+.score-label { font-size:1.35rem; color:var(--high); font-weight:700; margin:0.3rem 0; }
 .hero-meta { color:var(--muted); font-size:0.9rem; margin:0.4rem 0 1rem; }
-.rule { background:#21262d; border-left:3px solid var(--fair); padding:0.75rem 1rem; margin:1rem auto 0; max-width:640px; text-align:left; font-size:0.9rem; }
+.rule { background:#21262d; border-left:3px solid var(--high); padding:0.75rem 1rem; margin:1rem auto 0; max-width:640px; text-align:left; font-size:0.9rem; }
 .rule strong { color:var(--text); }
 .section { margin-bottom:2.5rem; }
 h2 { font-size:1.35rem; margin:0 0 1rem; border-bottom:1px solid var(--border); padding-bottom:0.4rem; }
@@ -53,8 +53,8 @@ th { color:var(--muted); font-weight:600; }
 <p class="subtitle">Market premium, portfolio valuation zones and macro forecasts. Data as of 3 Dec 2026. Not advice.</p>
 <div class="hero">
   <div class="big-score">22.5%</div>
-  <div class="score-label">Elevated — not irrational, but not cheap</div>
-  <p class="hero-meta">S&P 500 sits 22.5% above its rate-adjusted fair P/E. Fair level (19.7) is normal, so the premium is real.</p>
+  <div class="score-label">Premium widening — be cautious</div>
+  <p class="hero-meta">S&P 500 is 22.5% above its rate-adjusted fair P/E and the gap is getting larger. Fair level is normal, so this is real overpricing, not a rate illusion.</p>
   <div class="chart-row">
     <div>
       <svg viewBox="0 0 680 230" width="100%" height="230" style="background:#0d1117;border-radius:8px;border:1px solid #30363d;">
@@ -66,17 +66,14 @@ th { color:var(--muted); font-weight:600; }
         <text x="48" y="69" fill="#8b949e" font-size="11" text-anchor="end">25</text>
         <text x="48" y="119" fill="#8b949e" font-size="11" text-anchor="end">15</text>
         <text x="48" y="179" fill="#8b949e" font-size="11" text-anchor="end">5</text>
-        <!-- favorable periods (actual near or below fair) shaded green -->
         <rect x="70" y="100" width="90" height="75" fill="rgba(63,185,80,0.07)"/>
         <rect x="280" y="60" width="70" height="115" fill="rgba(63,185,80,0.07)"/>
         <text x="115" y="95" fill="#3fb950" font-size="9" text-anchor="middle">favorable</text>
         <text x="315" y="55" fill="#3fb950" font-size="9" text-anchor="middle">favorable</text>
-        <!-- lines -->
         <polyline fill="none" stroke="#d29922" stroke-width="2.2" stroke-dasharray="6 3"
           points="80,145 140,140 200,135 260,128 320,115 380,100 440,90 500,105 560,118 620,122"/>
         <polyline fill="none" stroke="#58a6ff" stroke-width="2.8"
           points="80,125 140,115 200,105 260,90 320,72 380,55 440,65 500,80 560,75 620,70"/>
-        <!-- recent direction arrow (premium widening) -->
         <path d="M560 78 L590 72" stroke="#f85149" stroke-width="1.5" fill="none"/>
         <polygon points="590,72 582,68 584,76" fill="#f85149"/>
         <text x="570" y="60" fill="#f85149" font-size="9">widening</text>
@@ -116,7 +113,7 @@ th { color:var(--muted); font-weight:600; }
     </div>
   </div>
   <div class="rule">
-    <strong>Current reading:</strong> 22.5% premium with a fair P/E of 19.7. The fair level is not elevated by unusually low rates, so the premium is real. Recent direction is widening (less favorable). Earnings-yield gap is negative (−0.9 pp). This is not a deep-value entry; it leans toward caution on broad new equity exposure until the premium compresses or the gap turns positive.
+    <strong>Current reading:</strong> Premium is 22.5% and widening. Fair P/E is 19.7 — not elevated by low rates — so the overpricing is real. Earnings-yield gap is negative. Lean cautious on broad new equity exposure until the premium stops rising and begins to compress.
   </div>
   <p class="note" style="max-width:640px;margin:0.75rem auto 0;">Dual-condition rule: a reading is labeled cheap only if the premium is low <em>and</em> the rate-adjusted fair P/E is not itself elevated. Green bands mark periods when the actual P/E was closer to fair. Path is approximate.</p>
 </div>
