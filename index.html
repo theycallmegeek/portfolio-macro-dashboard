@@ -18,21 +18,24 @@ h1 { font-size:1.8rem; margin:0 0 0.25rem; }
 .rule strong { color:var(--text); }
 .section { margin-bottom:2.5rem; }
 h2 { font-size:1.35rem; margin:0 0 1rem; border-bottom:1px solid var(--border); padding-bottom:0.4rem; }
-.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.1rem; }
-.card h3 { margin:0 0 0.35rem; font-size:1.05rem; }
-.pe { font-size:1.6rem; font-weight:700; margin:0.2rem 0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; }
+.card h3 { margin:0 0 0.3rem; font-size:1.1rem; }
+.pe-row { display:flex; align-items:baseline; gap:0.75rem; margin:0.2rem 0 0.4rem; }
+.pe { font-size:1.7rem; font-weight:700; }
+.pe-label { font-size:0.8rem; color:var(--muted); }
 .rating { display:inline-block; font-size:0.8rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:4px; margin-bottom:0.5rem; }
 .rating.low { background:rgba(63,185,80,0.15); color:var(--low); }
 .rating.fair { background:rgba(210,153,34,0.15); color:var(--fair); }
 .rating.high { background:rgba(248,81,73,0.15); color:var(--high); }
-.bar-wrap { height:8px; background:#21262d; border-radius:4px; margin:0.6rem 0 0.4rem; overflow:hidden; }
+.bar-wrap { height:8px; background:#21262d; border-radius:4px; margin:0.5rem 0 0.35rem; overflow:hidden; }
 .bar { height:100%; border-radius:4px; }
 .bar.low { background:var(--low); width:28%; }
 .bar.fair { background:var(--fair); width:55%; }
 .bar.high { background:var(--high); width:88%; }
 .status { font-size:0.85rem; color:var(--muted); margin:0; }
 .status strong { color:var(--text); }
+.zone-note { font-size:0.8rem; color:var(--muted); margin:0.3rem 0 0; }
 table { width:100%; border-collapse:collapse; font-size:0.9rem; margin-top:0.5rem; }
 th,td { text-align:left; padding:0.5rem 0.4rem; border-bottom:1px solid var(--border); }
 th { color:var(--muted); font-weight:600; }
@@ -77,15 +80,64 @@ th { color:var(--muted); font-weight:600; }
 <section class="section">
   <h2>Portfolio valuation</h2>
   <div class="cards">
-    <div class="card"><h3>NOVO-B</h3><div class="pe">11.9</div><span class="rating low">Low</span><div class="bar-wrap"><div class="bar low"></div></div><p class="status">Inside buy zone <strong>(<12.5)</strong></p></div>
-    <div class="card"><h3>PFE</h3><div class="pe">10.1</div><span class="rating low">Low on fwd</span><div class="bar-wrap"><div class="bar low"></div></div><p class="status">Neutral</p></div>
-    <div class="card"><h3>GOOGL</h3><div class="pe">21.2</div><span class="rating fair">Fair</span><div class="bar-wrap"><div class="bar fair"></div></div><p class="status">Neutral <strong>(16–24.5)</strong></p></div>
-    <div class="card"><h3>CEG</h3><div class="pe">21.7</div><span class="rating fair">Fair</span><div class="bar-wrap"><div class="bar fair"></div></div><p class="status">Neutral</p></div>
-    <div class="card"><h3>AMD</h3><div class="pe">30.4</div><span class="rating fair">Fair</span><div class="bar-wrap"><div class="bar fair"></div></div><p class="status">Neutral <strong>(25–38.5)</strong></p></div>
-    <div class="card"><h3>TSLA</h3><div class="pe">199.1</div><span class="rating high">High</span><div class="bar-wrap"><div class="bar high"></div></div><p class="status">In trim zone <strong>(>185)</strong></p></div>
-    <div class="card"><h3>Nordnet EM</h3><div class="pe">8.5</div><span class="rating low">Low</span><div class="bar-wrap"><div class="bar low"></div></div><p class="status">Inside buy zone <strong>(<10.5)</strong></p></div>
+    <div class="card">
+      <h3>NOVO-B</h3>
+      <div class="pe-row"><span class="pe">11.9</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating low">Low</span>
+      <div class="bar-wrap"><div class="bar low"></div></div>
+      <p class="status">Inside buy zone <strong>(<12.5)</strong></p>
+      <p class="zone-note">Trim above 29 · own historical 20th/80th</p>
+    </div>
+    <div class="card">
+      <h3>PFE</h3>
+      <div class="pe-row"><span class="pe">10.1</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating low">Low on fwd</span>
+      <div class="bar-wrap"><div class="bar low"></div></div>
+      <p class="status">Neutral</p>
+      <p class="zone-note">Buy <8 · Trim >11.5</p>
+    </div>
+    <div class="card">
+      <h3>GOOGL</h3>
+      <div class="pe-row"><span class="pe">21.2</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating fair">Fair</span>
+      <div class="bar-wrap"><div class="bar fair"></div></div>
+      <p class="status">Neutral <strong>(16–24.5)</strong></p>
+      <p class="zone-note">Own historical distribution</p>
+    </div>
+    <div class="card">
+      <h3>CEG</h3>
+      <div class="pe-row"><span class="pe">21.7</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating fair">Fair</span>
+      <div class="bar-wrap"><div class="bar fair"></div></div>
+      <p class="status">Neutral</p>
+      <p class="zone-note">Buy <16 · Trim >29</p>
+    </div>
+    <div class="card">
+      <h3>AMD</h3>
+      <div class="pe-row"><span class="pe">30.4</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating fair">Fair</span>
+      <div class="bar-wrap"><div class="bar fair"></div></div>
+      <p class="status">Neutral <strong>(25–38.5)</strong></p>
+      <p class="zone-note">Own historical distribution</p>
+    </div>
+    <div class="card">
+      <h3>TSLA</h3>
+      <div class="pe-row"><span class="pe">199.1</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating high">High</span>
+      <div class="bar-wrap"><div class="bar high"></div></div>
+      <p class="status">In trim zone <strong>(>185)</strong></p>
+      <p class="zone-note">Buy <70 · extreme relative to own history</p>
+    </div>
+    <div class="card">
+      <h3>Nordnet EM</h3>
+      <div class="pe-row"><span class="pe">8.5</span><span class="pe-label">Fwd P/E</span></div>
+      <span class="rating low">Low</span>
+      <div class="bar-wrap"><div class="bar low"></div></div>
+      <p class="status">Inside buy zone <strong>(<10.5)</strong></p>
+      <p class="zone-note">Trim above 13</p>
+    </div>
   </div>
-  <p class="note">Individual zone labels use each name’s own historical forward P/E. The dual-condition rule above applies to the market premium reading.</p>
+  <p class="note">Forward P/E is the primary rating input. Zones are each name’s own approximate 20th / 80th percentile of historical forward P/E. The dual-condition rule above applies only to the market premium.</p>
 </section>
 <section class="section">
   <h2>Macro tracker (2026 GDP prelim.)</h2>
