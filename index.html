@@ -7,115 +7,121 @@
 <style>
 :root { --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e; --border:#30363d; --low:#3fb950; --fair:#d29922; --high:#f85149; --accent:#58a6ff; }
 * { box-sizing:border-box; }
-body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:1.5rem; line-height:1.5; }
-h1 { font-size:1.8rem; margin:0 0 0.25rem; }
-.subtitle { color:var(--muted); margin:0 0 1.5rem; }
-.hero { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:2rem; text-align:center; }
-.big-score { font-size:3.2rem; font-weight:700; margin:0.5rem 0 0; color:var(--high); }
-.score-label { font-size:1.3rem; color:var(--high); font-weight:600; margin:0.3rem 0; line-height:1.3; }
-.hero-meta { color:var(--muted); font-size:0.95rem; margin:0.4rem 0 1rem; }
-.rule { background:#21262d; border-left:3px solid var(--high); padding:0.75rem 1rem; margin:1rem auto 0; max-width:640px; text-align:left; font-size:0.9rem; }
+body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0; padding:1rem 1.25rem; line-height:1.4; }
+h1 { font-size:1.4rem; margin:0 0 0.1rem; }
+.subtitle { color:var(--muted); margin:0 0 0.8rem; font-size:0.85rem; }
+.hero { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.9rem 1rem; margin-bottom:1.25rem; }
+.hero-top { display:flex; align-items:flex-start; gap:1.25rem; margin-bottom:0.6rem; }
+.score-block { flex:0 0 auto; }
+.big-score { font-size:2.4rem; font-weight:700; margin:0; color:var(--high); line-height:1; }
+.score-label { font-size:1.05rem; color:var(--high); font-weight:600; margin:0.2rem 0 0; line-height:1.25; }
+.hero-meta { color:var(--muted); font-size:0.85rem; margin:0; flex:1; padding-top:0.15rem; }
+.chart-row { display:grid; grid-template-columns:1.5fr 1fr; gap:0.75rem; align-items:start; }
+@media (max-width:700px) { .chart-row { grid-template-columns:1fr; } .hero-top { flex-direction:column; gap:0.4rem; } }
+.rule { background:#21262d; border-left:3px solid var(--high); padding:0.5rem 0.75rem; margin:0.6rem 0 0; font-size:0.82rem; }
 .rule strong { color:var(--text); }
-.section { margin-bottom:2.5rem; }
-h2 { font-size:1.35rem; margin:0 0 1rem; border-bottom:1px solid var(--border); padding-bottom:0.4rem; }
-.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; }
-.card h3 { margin:0 0 0.3rem; font-size:1.1rem; }
-.pe-row { display:flex; align-items:baseline; gap:0.75rem; margin:0.2rem 0 0.4rem; }
-.pe { font-size:1.7rem; font-weight:700; }
-.pe-label { font-size:0.8rem; color:var(--muted); }
-.rating { display:inline-block; font-size:0.8rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:4px; margin-bottom:0.5rem; }
+.section { margin-bottom:1.5rem; }
+h2 { font-size:1.15rem; margin:0 0 0.6rem; border-bottom:1px solid var(--border); padding-bottom:0.25rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0.6rem; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.65rem 0.8rem; }
+.card h3 { margin:0 0 0.15rem; font-size:0.95rem; }
+.pe-row { display:flex; align-items:baseline; gap:0.5rem; margin:0.1rem 0 0.25rem; }
+.pe { font-size:1.35rem; font-weight:700; }
+.pe-label { font-size:0.75rem; color:var(--muted); }
+.rating { display:inline-block; font-size:0.75rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:3px; margin-bottom:0.3rem; }
 .rating.low { background:rgba(63,185,80,0.15); color:var(--low); }
 .rating.fair { background:rgba(210,153,34,0.15); color:var(--fair); }
 .rating.high { background:rgba(248,81,73,0.15); color:var(--high); }
-.bar-wrap { height:8px; background:#21262d; border-radius:4px; margin:0.5rem 0 0.35rem; overflow:hidden; }
-.bar { height:100%; border-radius:4px; }
+.bar-wrap { height:6px; background:#21262d; border-radius:3px; margin:0.3rem 0 0.2rem; overflow:hidden; }
+.bar { height:100%; border-radius:3px; }
 .bar.low { background:var(--low); width:28%; }
 .bar.fair { background:var(--fair); width:55%; }
 .bar.high { background:var(--high); width:88%; }
-.status { font-size:0.85rem; color:var(--muted); margin:0; }
+.status { font-size:0.8rem; color:var(--muted); margin:0; }
 .status strong { color:var(--text); }
-.zone-note { font-size:0.8rem; color:var(--muted); margin:0.3rem 0 0; }
-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin-top:0.5rem; }
-th,td { text-align:left; padding:0.5rem 0.4rem; border-bottom:1px solid var(--border); }
+.zone-note { font-size:0.75rem; color:var(--muted); margin:0.15rem 0 0; }
+table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:0.3rem; }
+th,td { text-align:left; padding:0.35rem 0.3rem; border-bottom:1px solid var(--border); }
 th { color:var(--muted); font-weight:600; }
-.note { color:var(--muted); font-size:0.85rem; margin-top:0.6rem; }
-.legend { font-size:0.8rem; color:var(--muted); margin:0.5rem 0 0; }
-.legend span { display: inline-block; margin: 0 0.6rem; }
-.macro-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+.note { color:var(--muted); font-size:0.78rem; margin-top:0.4rem; }
+.legend { font-size:0.75rem; color:var(--muted); margin:0.25rem 0 0; }
+.legend span { display: inline-block; margin: 0 0.5rem; }
+.macro-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
 @media (max-width:700px) { .macro-grid { grid-template-columns:1fr; } }
-.chart-row { display:grid; grid-template-columns:1.4fr 1fr; gap:1.25rem; align-items:center; max-width:900px; margin:0 auto; }
-@media (max-width:700px) { .chart-row { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <h1>Portfolio & Macro Dashboard</h1>
 <p class="subtitle">Market premium, portfolio valuation zones and macro forecasts. Data as of 3 Dec 2026. Not advice.</p>
 <div class="hero">
-  <div class="big-score">22.5%</div>
-  <div class="score-label">Price is high and still rising relative to value.<br>This is not a time to be aggressive.</div>
-  <p class="hero-meta">The market is 22.5% above what interest rates alone would justify, and the gap is widening. Rates are not unusually low, so this is not an illusion — you are simply paying more for the same earnings.</p>
+  <div class="hero-top">
+    <div class="score-block">
+      <div class="big-score">22.5%</div>
+      <div class="score-label">Price high and still rising vs value.<br>Not a time to be aggressive.</div>
+    </div>
+    <p class="hero-meta">The market is 22.5% above what interest rates alone would justify, and the gap is widening. Rates are not unusually low, so this is not an illusion — you are simply paying more for the same earnings.</p>
+  </div>
   <div class="chart-row">
     <div>
-      <svg viewBox="0 0 680 230" width="100%" height="230" style="background:#0d1117;border-radius:8px;border:1px solid #30363d;">
-        <line x1="55" y1="25" x2="55" y2="175" stroke="#30363d"/>
-        <line x1="55" y1="175" x2="640" y2="175" stroke="#30363d"/>
-        <line x1="55" y1="65" x2="640" y2="65" stroke="#21262d" stroke-dasharray="2"/>
-        <line x1="55" y1="115" x2="640" y2="115" stroke="#21262d" stroke-dasharray="2"/>
-        <text x="48" y="29" fill="#8b949e" font-size="11" text-anchor="end">35</text>
-        <text x="48" y="69" fill="#8b949e" font-size="11" text-anchor="end">25</text>
-        <text x="48" y="119" fill="#8b949e" font-size="11" text-anchor="end">15</text>
-        <text x="48" y="179" fill="#8b949e" font-size="11" text-anchor="end">5</text>
-        <rect x="70" y="100" width="90" height="75" fill="rgba(63,185,80,0.07)"/>
-        <rect x="280" y="60" width="70" height="115" fill="rgba(63,185,80,0.07)"/>
-        <text x="115" y="95" fill="#3fb950" font-size="9" text-anchor="middle">favorable</text>
-        <text x="315" y="55" fill="#3fb950" font-size="9" text-anchor="middle">favorable</text>
-        <polyline fill="none" stroke="#d29922" stroke-width="2.2" stroke-dasharray="6 3"
-          points="80,145 140,140 200,135 260,128 320,115 380,100 440,90 500,105 560,118 620,122"/>
-        <polyline fill="none" stroke="#58a6ff" stroke-width="2.8"
-          points="80,125 140,115 200,105 260,90 320,72 380,55 440,65 500,80 560,75 620,70"/>
-        <path d="M560 78 L590 72" stroke="#f85149" stroke-width="1.5" fill="none"/>
-        <polygon points="590,72 582,68 584,76" fill="#f85149"/>
-        <text x="570" y="60" fill="#f85149" font-size="9">widening</text>
-        <circle cx="620" cy="70" r="5" fill="#fff" stroke="#58a6ff" stroke-width="2"/>
-        <circle cx="620" cy="122" r="3.5" fill="#d29922"/>
-        <text x="628" y="68" fill="#58a6ff" font-size="11" font-weight="600">24.2</text>
-        <text x="628" y="120" fill="#d29922" font-size="11">19.7</text>
-        <text x="80" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2006</text>
-        <text x="200" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2010</text>
-        <text x="320" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2014</text>
-        <text x="440" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2018</text>
-        <text x="560" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2022</text>
-        <text x="620" y="195" fill="#8b949e" font-size="10" text-anchor="middle">2026</text>
-        <text x="55" y="215" fill="#8b949e" font-size="9">Green bands = periods when actual P/E was closer to (or below) fair</text>
+      <svg viewBox="0 0 680 200" width="100%" height="180" style="background:#0d1117;border-radius:6px;border:1px solid #30363d;">
+        <line x1="55" y1="20" x2="55" y2="150" stroke="#30363d"/>
+        <line x1="55" y1="150" x2="640" y2="150" stroke="#30363d"/>
+        <line x1="55" y1="55" x2="640" y2="55" stroke="#21262d" stroke-dasharray="2"/>
+        <line x1="55" y1="100" x2="640" y2="100" stroke="#21262d" stroke-dasharray="2"/>
+        <text x="48" y="24" fill="#8b949e" font-size="10" text-anchor="end">35</text>
+        <text x="48" y="59" fill="#8b949e" font-size="10" text-anchor="end">25</text>
+        <text x="48" y="104" fill="#8b949e" font-size="10" text-anchor="end">15</text>
+        <text x="48" y="154" fill="#8b949e" font-size="10" text-anchor="end">5</text>
+        <rect x="70" y="85" width="90" height="65" fill="rgba(63,185,80,0.07)"/>
+        <rect x="280" y="50" width="70" height="100" fill="rgba(63,185,80,0.07)"/>
+        <text x="115" y="80" fill="#3fb950" font-size="8" text-anchor="middle">favorable</text>
+        <text x="315" y="45" fill="#3fb950" font-size="8" text-anchor="middle">favorable</text>
+        <polyline fill="none" stroke="#d29922" stroke-width="2" stroke-dasharray="6 3"
+          points="80,125 140,120 200,116 260,110 320,100 380,88 440,80 500,92 560,102 620,105"/>
+        <polyline fill="none" stroke="#58a6ff" stroke-width="2.5"
+          points="80,108 140,100 200,92 260,80 320,65 380,50 440,58 500,70 560,66 620,62"/>
+        <path d="M560 68 L590 62" stroke="#f85149" stroke-width="1.5" fill="none"/>
+        <polygon points="590,62 582,58 584,66" fill="#f85149"/>
+        <text x="570" y="50" fill="#f85149" font-size="8">widening</text>
+        <circle cx="620" cy="62" r="4" fill="#fff" stroke="#58a6ff" stroke-width="2"/>
+        <circle cx="620" cy="105" r="3" fill="#d29922"/>
+        <text x="628" y="60" fill="#58a6ff" font-size="10" font-weight="600">24.2</text>
+        <text x="628" y="103" fill="#d29922" font-size="10">19.7</text>
+        <text x="80" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2006</text>
+        <text x="200" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2010</text>
+        <text x="320" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2014</text>
+        <text x="440" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2018</text>
+        <text x="560" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2022</text>
+        <text x="620" y="168" fill="#8b949e" font-size="9" text-anchor="middle">2026</text>
+        <text x="55" y="188" fill="#8b949e" font-size="8">Green bands = periods when actual P/E was closer to (or below) fair</text>
       </svg>
-      <p class="legend" style="margin-top:0.4rem;">
+      <p class="legend">
         <span style="color:#58a6ff">━━</span> Actual TTM P/E
         <span style="color:#d29922">- -</span> Rate-adjusted fair P/E
       </p>
     </div>
     <div>
-      <svg viewBox="0 0 280 200" width="100%" height="200" style="background:#0d1117;border-radius:8px;border:1px solid #30363d;">
-        <text x="20" y="22" fill="#8b949e" font-size="11">Earnings yield gap</text>
-        <line x1="40" y1="100" x2="250" y2="100" stroke="#30363d"/>
-        <rect x="70" y="100" width="28" height="18" fill="#f85149" rx="2"/>
-        <rect x="110" y="85" width="28" height="15" fill="#d29922" rx="2"/>
-        <rect x="150" y="70" width="28" height="30" fill="#3fb950" rx="2"/>
-        <rect x="190" y="105" width="28" height="22" fill="#f85149" rx="2"/>
-        <text x="84" y="135" fill="#8b949e" font-size="9" text-anchor="middle">2022</text>
-        <text x="124" y="135" fill="#8b949e" font-size="9" text-anchor="middle">2023</text>
-        <text x="164" y="135" fill="#8b949e" font-size="9" text-anchor="middle">2024</text>
-        <text x="204" y="135" fill="#8b949e" font-size="9" text-anchor="middle">2026</text>
-        <text x="20" y="170" fill="#8b949e" font-size="10">Current gap: −0.9 pp</text>
-        <text x="20" y="185" fill="#8b949e" font-size="10">(EY 4.14% − 10y 5.07%)</text>
+      <svg viewBox="0 0 280 170" width="100%" height="160" style="background:#0d1117;border-radius:6px;border:1px solid #30363d;">
+        <text x="16" y="18" fill="#8b949e" font-size="10">Earnings yield gap</text>
+        <line x1="36" y1="85" x2="240" y2="85" stroke="#30363d"/>
+        <rect x="60" y="85" width="26" height="16" fill="#f85149" rx="2"/>
+        <rect x="98" y="72" width="26" height="13" fill="#d29922" rx="2"/>
+        <rect x="136" y="60" width="26" height="25" fill="#3fb950" rx="2"/>
+        <rect x="174" y="90" width="26" height="20" fill="#f85149" rx="2"/>
+        <text x="73" y="115" fill="#8b949e" font-size="8" text-anchor="middle">2022</text>
+        <text x="111" y="115" fill="#8b949e" font-size="8" text-anchor="middle">2023</text>
+        <text x="149" y="115" fill="#8b949e" font-size="8" text-anchor="middle">2024</text>
+        <text x="187" y="115" fill="#8b949e" font-size="8" text-anchor="middle">2026</text>
+        <text x="16" y="140" fill="#8b949e" font-size="9">Current gap: −0.9 pp</text>
+        <text x="16" y="154" fill="#8b949e" font-size="9">(EY 4.14% − 10y 5.07%)</text>
       </svg>
-      <p class="legend" style="margin-top:0.4rem; font-size:0.75rem;">Earnings yield minus 10-year yield. Negative = equity not compensated for rate risk.</p>
+      <p class="legend" style="font-size:0.72rem;">Earnings yield minus 10-year yield. Negative = equity not compensated for rate risk.</p>
     </div>
   </div>
   <div class="rule">
     <strong>Current reading:</strong> You are paying a 22.5% premium over what interest rates justify, and that premium is still rising. The fair level is not being propped up by unusually low rates. When price moves further away from value, the margin of safety shrinks. Patience is cheaper than action right now.
   </div>
-  <p class="note" style="max-width:640px;margin:0.75rem auto 0;">Dual-condition rule: a reading is labeled cheap only if the premium is low <em>and</em> the rate-adjusted fair P/E is not itself elevated. Green bands mark periods when the actual P/E was closer to fair. Path is approximate.</p>
+  <p class="note" style="margin:0.4rem 0 0;">Dual-condition rule: a reading is labeled cheap only if the premium is low <em>and</em> the rate-adjusted fair P/E is not itself elevated. Green bands mark periods when the actual P/E was closer to fair. Path is approximate.</p>
 </div>
 <section class="section">
   <h2>Portfolio valuation</h2>
@@ -183,34 +189,34 @@ th { color:var(--muted); font-weight:600; }
   <h2>Macro tracker — 2026 GDP</h2>
   <div class="macro-grid">
     <div>
-      <svg viewBox="0 0 440 300" width="100%" height="300" style="background:#0d1117;border-radius:8px;border:1px solid #30363d;">
-        <text x="20" y="20" fill="#8b949e" font-size="12">Actual vs median forecast (%)</text>
-        <text x="20" y="48" fill="#e6edf3" font-size="11">China (Asia)</text>
-        <rect x="130" y="36" width="92" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="52" width="90" height="8" fill="#d29922" rx="1"/>
-        <text x="230" y="48" fill="#8b949e" font-size="10">4.6 / 4.5</text>
-        <text x="20" y="88" fill="#e6edf3" font-size="11">US</text>
-        <rect x="130" y="76" width="50" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="92" width="46" height="8" fill="#d29922" rx="1"/>
-        <text x="190" y="88" fill="#8b949e" font-size="10">2.5 / 2.3</text>
-        <text x="20" y="128" fill="#e6edf3" font-size="11">Brazil (S. America)</text>
-        <rect x="130" y="116" width="38" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="132" width="39" height="8" fill="#d29922" rx="1"/>
-        <text x="180" y="128" fill="#8b949e" font-size="10">1.9 / 1.95</text>
-        <text x="20" y="168" fill="#e6edf3" font-size="11">Norway total</text>
-        <rect x="130" y="156" width="36" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="172" width="30" height="8" fill="#d29922" rx="1"/>
-        <text x="180" y="168" fill="#8b949e" font-size="10">1.8 / 1.5</text>
-        <text x="20" y="208" fill="#e6edf3" font-size="11">Norway mainland</text>
-        <rect x="130" y="196" width="20" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="212" width="18" height="8" fill="#d29922" rx="1"/>
-        <text x="165" y="208" fill="#8b949e" font-size="10">1.0 / 0.9</text>
-        <text x="20" y="248" fill="#e6edf3" font-size="11">Euro area</text>
-        <rect x="130" y="236" width="22" height="14" fill="#58a6ff" rx="2"/>
-        <rect x="130" y="252" width="20" height="8" fill="#d29922" rx="1"/>
-        <text x="165" y="248" fill="#8b949e" font-size="10">1.1 / 1.0</text>
-        <text x="130" y="285" fill="#58a6ff" font-size="10">■ Actual</text>
-        <text x="200" y="285" fill="#d29922" font-size="10">■ Forecast</text>
+      <svg viewBox="0 0 440 260" width="100%" height="240" style="background:#0d1117;border-radius:6px;border:1px solid #30363d;">
+        <text x="16" y="16" fill="#8b949e" font-size="11">Actual vs median forecast (%)</text>
+        <text x="16" y="40" fill="#e6edf3" font-size="10">China (Asia)</text>
+        <rect x="120" y="28" width="85" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="42" width="83" height="7" fill="#d29922" rx="1"/>
+        <text x="215" y="40" fill="#8b949e" font-size="9">4.6 / 4.5</text>
+        <text x="16" y="72" fill="#e6edf3" font-size="10">US</text>
+        <rect x="120" y="60" width="46" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="74" width="42" height="7" fill="#d29922" rx="1"/>
+        <text x="175" y="72" fill="#8b949e" font-size="9">2.5 / 2.3</text>
+        <text x="16" y="104" fill="#e6edf3" font-size="10">Brazil (S. America)</text>
+        <rect x="120" y="92" width="35" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="106" width="36" height="7" fill="#d29922" rx="1"/>
+        <text x="165" y="104" fill="#8b949e" font-size="9">1.9 / 1.95</text>
+        <text x="16" y="136" fill="#e6edf3" font-size="10">Norway total</text>
+        <rect x="120" y="124" width="33" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="138" width="28" height="7" fill="#d29922" rx="1"/>
+        <text x="165" y="136" fill="#8b949e" font-size="9">1.8 / 1.5</text>
+        <text x="16" y="168" fill="#e6edf3" font-size="10">Norway mainland</text>
+        <rect x="120" y="156" width="18" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="170" width="16" height="7" fill="#d29922" rx="1"/>
+        <text x="150" y="168" fill="#8b949e" font-size="9">1.0 / 0.9</text>
+        <text x="16" y="200" fill="#e6edf3" font-size="10">Euro area</text>
+        <rect x="120" y="188" width="20" height="12" fill="#58a6ff" rx="2"/>
+        <rect x="120" y="202" width="18" height="7" fill="#d29922" rx="1"/>
+        <text x="150" y="200" fill="#8b949e" font-size="9">1.1 / 1.0</text>
+        <text x="120" y="230" fill="#58a6ff" font-size="9">■ Actual</text>
+        <text x="185" y="230" fill="#d29922" font-size="9">■ Forecast</text>
       </svg>
     </div>
     <div>
